@@ -1,0 +1,6 @@
+{
+  "name": "DFAO Nepal",
+  "description": "The official advocacy, inclusion, and empowerment platform for Disabled-Friendly Advocacy Organization (DFAO) in Kathmandu, Nepal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
