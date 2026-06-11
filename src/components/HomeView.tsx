@@ -324,12 +324,12 @@ export default function HomeView({
       </section>
       <section
         id="dynamic-programs"
-        className="bg-light-surface dark:bg-[#0E1524] pt-[7rem] pb-[7rem] border-b border-light-border dark:border-ngo-dark-border"
+        className="bg-light-surface dark:bg-[#0E1524] pt-[5rem] pb-[5rem] border-b border-light-border dark:border-ngo-dark-border"
       >
         <div className="max-w-[1280px] mx-auto px-4 md:px-8">
-          <div className="flex flex-row items-center justify-between mb-[7rem] gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-[2.5rem] pb-[2.5rem]">
+          <div className="flex flex-row items-center justify-between mb-10 gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-8 pb-8">
             <div className="max-w-3xl">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-tight">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-relaxed">
                 {locale === 'en' ? 'Featured Programs in Action' : 'सञ्चालित प्रमुख कार्यक्रमहरू'}
               </h2>
             </div>
@@ -355,47 +355,44 @@ export default function HomeView({
             {programs.slice(0, 3).map((program) => (
               <div
                 key={program.id}
-                className="w-[280px] sm:w-[320px] md:w-[380px] min-h-[450px] md:min-h-[490px] shrink-0 snap-start bg-white dark:bg-ngo-dark-surface border border-light-border dark:border-ngo-dark-border/80 text-left flex flex-col justify-between transition-all hover:shadow-md hover:border-primary-blue dark:hover:border-sky-blue group"
+                onClick={() => handleProgramClick(program.slug)}
+                className="w-[280px] sm:w-[320px] md:w-[380px] shrink-0 snap-start bg-[#FCFCFD] dark:bg-[#0E1524] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl text-left flex flex-col justify-between transition-all duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.04)] dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.25)] hover:border-primary-blue/30 dark:hover:border-sky-blue/30 hover:-translate-y-1 cursor-pointer group"
               >
-                <div>
-                  <div className="relative w-full h-44 overflow-hidden bg-light-surface dark:bg-deep-navy/40">
+                <div className="p-3 pb-0">
+                  <div className="relative w-full h-44 overflow-hidden rounded-xl bg-light-surface dark:bg-deep-navy/40">
                     <img
                       src={program.featuredImage}
                       alt={locale === 'en' ? program.nameEn : program.nameNe}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                       loading="lazy"
                     />
-                    <div className="absolute top-4 left-4">
-                      <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase bg-primary-blue text-white dark:bg-sky-blue dark:text-deep-navy px-2.5 py-1">
-                        {program.status}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-6 md:p-8 space-y-3">
-                    <h3 className="text-base md:text-lg font-display font-bold text-deep-navy dark:text-text-light leading-tight group-hover:text-primary-blue dark:group-hover:text-sky-blue transition-colors">
-                      {locale === 'en' ? program.nameEn : program.nameNe}
-                    </h3>
-                    <p className="text-xs md:text-sm text-text-muted dark:text-text-light-muted leading-relaxed line-clamp-4">
-                      {locale === 'en' ? program.shortDescriptionEn : program.shortDescriptionNe}
-                    </p>
-                    <div className="flex flex-wrap gap-1 items-center pt-2 text-[10px] font-mono text-text-muted">
-                      <MapPin className="w-3.5 h-3.5 text-primary-blue dark:text-sky-blue opacity-85 shrink-0" />
-                      <span>{program.locations.join(', ')}</span>
-                    </div>
                   </div>
                 </div>
-                <div className="px-6 md:px-8 pt-0 pb-10 flex justify-between items-center bg-white dark:bg-ngo-dark-surface">
-                  <button
-                    onClick={() => handleProgramClick(program.slug)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary-blue dark:text-sky-blue hover:text-deep-navy dark:hover:text-white cursor-pointer btn-interactive"
-                  >
-                    <span>{t.common.learn_more}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="text-[10px] font-mono text-text-muted">
-                    {program.coordinatorName.split(' ')[0]}
-                  </span>
+                <div className="p-6 md:p-8 flex flex-col justify-between flex-grow">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-medium tracking-wider uppercase text-primary-blue dark:text-sky-blue">
+                        {program.status}
+                      </span>
+                      <span className="text-[10px] font-mono text-text-muted flex items-center gap-1">
+                        <MapPin className="w-3 h-3 shrink-0 text-text-muted/70" />
+                        {program.locations[0]}
+                      </span>
+                    </div>
+                    <h3 className="text-base md:text-lg font-display font-bold text-deep-navy dark:text-text-light leading-snug group-hover:text-primary-blue dark:group-hover:text-sky-blue transition-colors">
+                      {locale === 'en' ? program.nameEn : program.nameNe}
+                    </h3>
+                    <p className="text-xs md:text-sm text-text-muted dark:text-text-light-muted/80 leading-relaxed line-clamp-3">
+                      {locale === 'en' ? program.shortDescriptionEn : program.shortDescriptionNe}
+                    </p>
+                  </div>
+                  <div className="pt-6 mt-4 border-t border-black/[0.03] dark:border-white/[0.04] flex justify-between items-center">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary-blue dark:text-sky-blue">
+                      <span>{t.common.learn_more}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -406,13 +403,13 @@ export default function HomeView({
                 setActiveTab('programs');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="w-[280px] sm:w-[320px] md:w-[380px] min-h-[450px] md:min-h-[490px] shrink-0 snap-start bg-gradient-to-br from-primary-blue to-deep-navy dark:from-sky-blue/15 dark:to-deep-navy/80 border-2 border-dashed border-primary-blue/40 dark:border-sky-blue/30 flex flex-col justify-between p-6 md:p-8 text-left group hover:border-primary-blue dark:hover:border-sky-blue transition-all cursor-pointer"
+              className="w-[280px] sm:w-[320px] md:w-[380px] shrink-0 snap-start bg-gradient-to-br from-primary-blue to-deep-navy dark:from-sky-blue/10 dark:to-deep-navy/90 border border-transparent rounded-2xl flex flex-col justify-between p-6 md:p-8 text-left group hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.3)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             >
               <div className="py-2">
-                <div className="w-12 h-12 rounded-full bg-white/10 dark:bg-sky-blue/10 flex items-center justify-center mb-6 text-white dark:text-sky-blue border border-white/20 dark:border-sky-blue/20">
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-200" />
+                <div className="w-11 h-11 rounded-xl bg-white/10 dark:bg-sky-blue/10 flex items-center justify-center mb-6 text-white dark:text-sky-blue border border-white/20 dark:border-sky-blue/20">
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
                 </div>
-                <h3 className="text-lg md:text-xl font-display font-bold text-white dark:text-text-light leading-tight group-hover:text-amber-300 dark:group-hover:text-sky-blue transition-colors">
+                <h3 className="text-lg md:text-xl font-display font-bold text-white dark:text-text-light leading-snug group-hover:text-amber-300 dark:group-hover:text-sky-blue transition-colors">
                   {locale === 'en' ? 'Discover All Detailed Programs' : 'सबै कार्यक्रमहरू हेर्नुहोस्'}
                 </h3>
                 <p className="text-xs text-white/80 dark:text-text-light-muted mt-3 leading-relaxed">
@@ -421,7 +418,7 @@ export default function HomeView({
                     : 'हाम्रा सम्पूर्ण विस्तृत पहलहरू, तालिम पाठ्यक्रमहरू र सांकेतिक भाषा श्रोत विवरणहरू बुझ्नुहोस्।'}
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white dark:text-sky-blue pt-0 pb-2">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white dark:text-sky-blue pt-4 border-t border-white/10 dark:border-white/5">
                 <span>{locale === 'en' ? 'Explore More' : 'थप अन्वेषण गर्नुहोस्'}</span>
                 <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
               </div>
@@ -433,12 +430,12 @@ export default function HomeView({
       {/* SECTION 4C: FEATURED DYNAMIC PROJECTS SECTION */}
       <section
         id="dynamic-projects"
-        className="bg-light-bg dark:bg-ngo-dark-bg/10 pt-[7rem] pb-[7rem] border-b border-light-border dark:border-ngo-dark-border"
+        className="bg-light-bg dark:bg-ngo-dark-bg/10 pt-[5rem] pb-[5rem] border-b border-light-border dark:border-ngo-dark-border"
       >
         <div className="max-w-[1280px] mx-auto px-4 md:px-8">
-          <div className="flex flex-row items-center justify-between mb-[7rem] gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-[2.5rem] pb-[2.5rem]">
+          <div className="flex flex-row items-center justify-between mb-10 gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-8 pb-8">
             <div className="max-w-3xl">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-tight">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-relaxed">
                 {locale === 'en' ? 'Our Projects on the Ground' : 'सञ्चालित मुख्य भौतिक परियोजनाहरू'}
               </h2>
             </div>
@@ -464,62 +461,40 @@ export default function HomeView({
             {projects.slice(0, 3).map((project) => (
               <div
                 key={project.id}
-                className="w-[280px] sm:w-[320px] md:w-[380px] min-h-[520px] md:min-h-[560px] shrink-0 snap-start bg-white dark:bg-ngo-dark-surface border border-light-border dark:border-ngo-dark-border/80 text-left flex flex-col justify-between transition-all hover:shadow-md hover:border-primary-blue dark:hover:border-sky-blue group"
+                onClick={() => handleProjectClick(project.slug)}
+                className="w-[280px] sm:w-[320px] md:w-[380px] shrink-0 snap-start bg-[#FCFCFD] dark:bg-[#0E1524] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl text-left flex flex-col justify-between transition-all duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.04)] dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.25)] hover:border-primary-blue/30 dark:hover:border-sky-blue/30 hover:-translate-y-1 cursor-pointer group"
               >
-                <div>
-                  <div className="relative w-full h-44 overflow-hidden bg-light-surface dark:bg-deep-navy/40">
+                <div className="p-3 pb-0">
+                  <div className="relative w-full h-44 overflow-hidden rounded-xl bg-light-surface dark:bg-deep-navy/40">
                     <img
                       src={project.featuredImage}
                       alt={locale === 'en' ? project.titleEn : project.titleNe}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                       loading="lazy"
                     />
-                    <div className="absolute top-4 left-4">
-                      <span className={`text-[9px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 text-white ${
-                        project.status === 'completed' ? 'bg-emerald-600' : 'bg-amber-600'
-                      }`}>
-                        {locale === 'en' ? project.status.toUpperCase() : (project.status === 'completed' ? 'सम्पन्न' : 'मध्यान्तर')}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-6 md:p-8 space-y-3">
-                    <span className="text-[10px] font-mono font-semibold text-primary-blue dark:text-sky-blue tracking-wider block">
-                      {project.locationDistrict}, {project.locationProvince}
-                    </span>
-                    <h3 className="text-base md:text-lg font-display font-bold text-deep-navy dark:text-text-light leading-tight group-hover:text-primary-blue dark:group-hover:text-sky-blue transition-colors">
-                      {locale === 'en' ? project.titleEn : project.titleNe}
-                    </h3>
-                    <p className="text-xs md:text-sm text-text-muted dark:text-text-light-muted leading-relaxed line-clamp-3">
-                      {locale === 'en' ? project.summaryEn : project.summaryNe}
-                    </p>
-
-                    {/* Impact metrics mini pill grid inside card */}
-                    <div className="grid grid-cols-3 gap-2 pt-3 border-t border-light-border dark:border-ngo-dark-border/30">
-                      {project.impactMetrics.slice(0, 3).map((metric, mIdx) => (
-                        <div key={mIdx} className="text-center p-1.5 bg-light-bg/50 dark:bg-deep-navy/30 border border-light-border/40 dark:border-ngo-dark-border/40">
-                          <span className="block text-xs md:text-sm font-mono font-bold text-primary-blue dark:text-sky-blue">
-                            {metric.value}
-                          </span>
-                          <span className="block text-[8px] sm:text-[9px] leading-tight text-text-muted font-display uppercase tracking-widest mt-0.5">
-                            {locale === 'en' ? metric.labelEn : metric.labelNe}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
                   </div>
                 </div>
-                <div className="px-6 md:px-8 pt-0 pb-10 bg-white dark:bg-ngo-dark-surface flex justify-between items-center">
-                  <button
-                    onClick={() => handleProjectClick(project.slug)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary-blue dark:text-sky-blue hover:text-deep-navy dark:hover:text-white cursor-pointer btn-interactive"
-                  >
-                    <span>{locale === 'en' ? 'View Details' : 'विवरण हेर्नुहोस्'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="text-[9px] truncate max-w-[120px] font-mono text-text-muted" title={project.fundingSource}>
-                    {project.fundingSource.split('&')[0]}
-                  </span>
+                <div className="p-6 md:p-8 flex flex-col justify-between flex-grow">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-medium tracking-wider uppercase text-primary-blue dark:text-sky-blue">
+                        {project.locationDistrict} • {locale === 'en' ? project.status.toUpperCase() : (project.status === 'completed' ? 'सम्पन्न' : 'चालू')}
+                      </span>
+                    </div>
+                    <h3 className="text-base md:text-lg font-display font-bold text-deep-navy dark:text-text-light leading-snug group-hover:text-primary-blue dark:group-hover:text-sky-blue transition-colors">
+                      {locale === 'en' ? project.titleEn : project.titleNe}
+                    </h3>
+                    <p className="text-xs md:text-sm text-text-muted dark:text-text-light-muted/80 leading-relaxed line-clamp-3">
+                      {locale === 'en' ? project.summaryEn : project.summaryNe}
+                    </p>
+                  </div>
+                  <div className="pt-6 mt-4 border-t border-black/[0.03] dark:border-white/[0.04] flex justify-between items-center">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary-blue dark:text-sky-blue">
+                      <span>{locale === 'en' ? 'View Details' : 'विवरण हेर्नुहोस्'}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -530,13 +505,13 @@ export default function HomeView({
                 setActiveTab('projects');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="w-[280px] sm:w-[320px] md:w-[380px] min-h-[520px] md:min-h-[560px] shrink-0 snap-start bg-gradient-to-br from-primary-blue to-deep-navy dark:from-sky-blue/15 dark:to-deep-navy/80 border-2 border-dashed border-primary-blue/40 dark:border-sky-blue/30 flex flex-col justify-between p-6 md:p-8 text-left group hover:border-primary-blue dark:hover:border-sky-blue transition-all cursor-pointer"
+              className="w-[280px] sm:w-[320px] md:w-[380px] shrink-0 snap-start bg-gradient-to-br from-primary-blue to-deep-navy dark:from-sky-blue/10 dark:to-deep-navy/90 border border-transparent rounded-2xl flex flex-col justify-between p-6 md:p-8 text-left group hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.3)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             >
               <div className="py-2">
-                <div className="w-12 h-12 rounded-full bg-white/10 dark:bg-sky-blue/10 flex items-center justify-center mb-6 text-white dark:text-sky-blue border border-white/20 dark:border-sky-blue/20">
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-200" />
+                <div className="w-11 h-11 rounded-xl bg-white/10 dark:bg-sky-blue/10 flex items-center justify-center mb-6 text-white dark:text-sky-blue border border-white/20 dark:border-sky-blue/20">
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
                 </div>
-                <h3 className="text-lg md:text-xl font-display font-bold text-white dark:text-text-light leading-tight group-hover:text-amber-300 dark:group-hover:text-sky-blue transition-colors">
+                <h3 className="text-lg md:text-xl font-display font-bold text-white dark:text-text-light leading-snug group-hover:text-amber-300 dark:group-hover:text-sky-blue transition-colors">
                   {locale === 'en' ? 'Review All Active Projects' : 'सबै सक्रिय परियोजनाहरू'}
                 </h3>
                 <p className="text-xs text-white/80 dark:text-text-light-muted mt-3 leading-relaxed">
@@ -545,7 +520,7 @@ export default function HomeView({
                     : 'भौतिक पूर्वाधारको नक्शा, ¥याम्प जाँच रिपोर्ट, स्थानीय सरकारी सहकार्य र स्थलगत विवरणहरू बुझ्नुहोस्।'}
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white dark:text-sky-blue pt-0 pb-2">
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white dark:text-sky-blue pt-4 border-t border-white/10 dark:border-white/5">
                 <span>{locale === 'en' ? 'Review Projects' : 'परियोजनाहरू हेर्नुहोस्'}</span>
                 <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
               </div>
@@ -557,12 +532,12 @@ export default function HomeView({
       {/* SECTION 4D: FEATURED DYNAMIC NEWS & BLOGS SECTION */}
       <section
         id="dynamic-blog"
-        className="bg-light-surface dark:bg-[#0E1524] pt-[7rem] pb-[7rem] border-b border-light-border dark:border-ngo-dark-border"
+        className="bg-light-surface dark:bg-[#0E1524] pt-[5rem] pb-[5rem] border-b border-light-border dark:border-ngo-dark-border"
       >
         <div className="max-w-[1280px] mx-auto px-4 md:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-[7rem] gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-[2.5rem] pb-[2.5rem]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-10 gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-8 pb-8">
             <div className="max-w-3xl">
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-tight">
+              <h2 className="text-3xl md:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-relaxed">
                 {locale === 'en' ? "Blogs & Latest News" : "हाम्रा ताजा ब्लग तथा सूचनाहरू"}
               </h2>
             </div>
@@ -588,50 +563,44 @@ export default function HomeView({
             {posts.slice(0, 2).map((post) => (
               <div
                 key={post.id}
-                className="w-[280px] sm:w-[320px] md:w-[380px] min-h-[460px] md:min-h-[500px] shrink-0 snap-start bg-white dark:bg-ngo-dark-surface border border-light-border dark:border-ngo-dark-border/80 text-left flex flex-col justify-between transition-all hover:shadow-md hover:border-primary-blue dark:hover:border-sky-blue group"
+                onClick={() => {
+                  setSelectedSlug(post.slug);
+                  setActiveTab('blog');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="w-[280px] sm:w-[320px] md:w-[380px] shrink-0 snap-start bg-[#FCFCFD] dark:bg-[#0E1524] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl text-left flex flex-col justify-between transition-all duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.04)] dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.25)] hover:border-primary-blue/30 dark:hover:border-sky-blue/30 hover:-translate-y-1 cursor-pointer group"
               >
-                <div>
-                  <div className="relative w-full h-48 overflow-hidden bg-light-surface dark:bg-deep-navy/40">
+                <div className="p-3 pb-0">
+                  <div className="relative w-full h-44 overflow-hidden rounded-xl bg-light-surface dark:bg-deep-navy/40">
                     <img
                       src={post.featuredImage}
                       alt={locale === 'en' ? post.titleEn : post.titleNe}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       referrerPolicy="no-referrer"
                       loading="lazy"
                     />
-                    <div className="absolute top-4 left-4">
-                      <span className="text-[10px] font-mono font-bold tracking-wider bg-primary-blue/90 text-white dark:bg-sky-blue/90 dark:text-deep-navy px-2.5 py-1 uppercase">
-                        {post.category}
+                  </div>
+                </div>
+                <div className="p-6 md:p-8 flex flex-col justify-between flex-grow">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-medium tracking-wider uppercase text-primary-blue dark:text-sky-blue">
+                        {post.category} • {post.publishedAt}
                       </span>
                     </div>
-                  </div>
-                  <div className="p-6 md:p-8 space-y-3">
-                    <span className="text-[10px] font-mono text-text-muted">
-                      {post.publishedAt}
-                    </span>
-                    <h3 className="text-lg md:text-xl font-display font-bold text-deep-navy dark:text-text-light leading-tight group-hover:text-primary-blue dark:group-hover:text-sky-blue transition-colors">
+                    <h3 className="text-base md:text-lg font-display font-bold text-deep-navy dark:text-text-light leading-snug group-hover:text-primary-blue dark:group-hover:text-sky-blue transition-colors">
                       {locale === 'en' ? post.titleEn : post.titleNe}
                     </h3>
-                    <p className="text-xs md:text-sm text-text-muted dark:text-text-light-muted leading-relaxed line-clamp-3">
+                    <p className="text-xs md:text-sm text-text-muted dark:text-text-light-muted/80 leading-relaxed line-clamp-3">
                       {locale === 'en' ? post.excerptEn : post.excerptNe}
                     </p>
                   </div>
-                </div>
-                <div className="px-6 md:px-8 pt-0 pb-10 bg-white dark:bg-ngo-dark-surface flex justify-between items-center">
-                  <button
-                    onClick={() => {
-                      setSelectedSlug(post.slug);
-                      setActiveTab('blog');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary-blue dark:text-sky-blue hover:text-deep-navy dark:hover:text-white cursor-pointer btn-interactive"
-                  >
-                    <span>{t.common.read_more}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="text-[10px] font-mono text-text-muted">
-                    {post.author}
-                  </span>
+                  <div className="pt-6 mt-4 border-t border-black/[0.03] dark:border-white/[0.04] flex justify-between items-center">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary-blue dark:text-sky-blue">
+                      <span>{t.common.read_more}</span>
+                      <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
                 </div>
               </div>
             ))}
@@ -642,32 +611,24 @@ export default function HomeView({
                 setActiveTab('blog');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="w-[280px] sm:w-[320px] md:w-[380px] shrink-0 snap-start bg-light-bg/40 dark:bg-[#111A2D]/40 border-2 border-dashed border-primary-blue/30 dark:border-sky-blue/30 hover:border-primary-blue dark:hover:border-sky-blue text-left flex flex-col justify-between p-6 md:p-8 cursor-pointer transition-all hover:bg-light-bg/50 dark:hover:bg-ngo-dark-surface hover:shadow-md group relative rounded-none min-h-[460px] md:min-h-[500px]"
+              className="w-[280px] sm:w-[320px] md:w-[380px] shrink-0 snap-start bg-gradient-to-br from-primary-blue to-deep-navy dark:from-sky-blue/10 dark:to-deep-navy/90 border border-transparent rounded-2xl flex flex-col justify-between p-6 md:p-8 text-left group hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_12px_30px_rgba(0,0,0,0.3)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             >
-              <div className="flex flex-col h-full justify-between space-y-8">
-                <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-full border border-primary-blue/10 dark:border-sky-blue/10 bg-primary-blue/5 dark:bg-sky-blue/5 flex items-center justify-center text-primary-blue dark:text-sky-blue group-hover:scale-110 transition-transform duration-300">
-                    <BookOpen className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-2">
-                    <span className="text-[10px] font-mono uppercase font-bold text-primary-blue dark:text-sky-blue tracking-wider">
-                      {locale === 'en' ? 'EXPANDED KNOWLEDGE BASE' : 'समग्र सिकाई तथा रिपोर्टहरू'}
-                    </span>
-                    <h3 className="text-lg md:text-xl font-display font-bold text-deep-navy dark:text-text-light leading-tight group-hover:text-primary-blue dark:group-hover:text-sky-blue transition-colors">
-                      {locale === 'en' ? 'Access All Blogs & Field Statements' : 'सबै ब्लग, रिपोर्ट तथा वकालत अपडेटहरू'}
-                    </h3>
-                    <p className="text-xs md:text-sm text-text-muted dark:text-text-light-muted leading-relaxed line-clamp-4">
-                      {locale === 'en'
-                        ? 'Explore our systematic advocacy logs, municipal compliance updates, workshops, and educational reports in detail.'
-                        : 'नगरपालिका अनुपालन, अपाङ्गता अधिकार कार्यगोष्ठी र हाम्रो वकालत अभियानका प्रत्येक रिपोर्टहरू पूर्ण रुपमा पढ्नुहोला।'}
-                    </p>
-                  </div>
+              <div className="py-2">
+                <div className="w-11 h-11 rounded-xl bg-white/10 dark:bg-sky-blue/10 flex items-center justify-center mb-6 text-white dark:text-sky-blue border border-white/20 dark:border-sky-blue/20">
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" />
                 </div>
-                
-                <div className="pt-0 pb-2 flex items-center justify-between text-primary-blue dark:text-sky-blue text-xs font-bold uppercase tracking-wider">
-                  <span>{locale === 'en' ? 'View Directory' : 'डाइरेक्टरी हेर्नुहोस्'}</span>
-                  <ArrowRight className="w-4 h-4 translate-x-0 group-hover:translate-x-1.5 transition-transform" />
-                </div>
+                <h3 className="text-lg md:text-xl font-display font-bold text-white dark:text-text-light leading-snug group-hover:text-amber-300 dark:group-hover:text-sky-blue transition-colors">
+                  {locale === 'en' ? 'Access All Blogs & Field Statements' : 'सबै ब्लग, रिपोर्ट तथा वकालत अपडेटहरू'}
+                </h3>
+                <p className="text-xs text-white/80 dark:text-text-light-muted mt-3 leading-relaxed">
+                  {locale === 'en'
+                    ? 'Explore our systematic advocacy logs, municipal compliance updates, workshops, and educational reports in detail.'
+                    : 'नगरपालिका अनुपालन, अपाङ्गता अधिकार कार्यगोष्ठी र हाम्रो वकालत अभियानका प्रत्येक रिपोर्टहरू पूर्ण रुपमा पढ्नुहोला।'}
+                </p>
+              </div>
+              <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-white dark:text-sky-blue pt-4 border-t border-white/10 dark:border-white/5">
+                <span>{locale === 'en' ? 'View Directory' : 'डाइरेक्टरी हेर्नुहोस्'}</span>
+                <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
               </div>
             </div>
           </div>
@@ -675,12 +636,12 @@ export default function HomeView({
       </section>
 
       {/* SECTION 5: EMPOWERING TESTIMONIALS (NO PITY WORDING) */}
-      <section className="bg-light-bg dark:bg-ngo-dark-bg/30 pt-[7rem] pb-[7rem] border-b border-light-border dark:border-ngo-dark-border">
+      <section className="bg-light-bg dark:bg-ngo-dark-bg/30 pt-[5rem] pb-[5rem] border-b border-light-border dark:border-ngo-dark-border">
         <div className="max-w-[1280px] mx-auto px-4 md:px-8">
           
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-[7rem] gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-[2.5rem] pb-[2.5rem]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-10 gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-8 pb-8">
             <div className="max-w-3xl">
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight">
+              <h2 className="text-3xl md:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-relaxed">
                 {locale === 'en' ? 'Narratives of Real Leadership' : 'नेतृत्व तथा दृढताका अनुभवहरू'}
               </h2>
             </div>
@@ -750,13 +711,13 @@ export default function HomeView({
       {/* SECTION 6: DYNAMIC DIRECT-IMPACT TRANSPARENCY ESTIMATOR */}
       <section
         id="transparency-estimator"
-        className="bg-light-surface dark:bg-deep-navy text-text-dark dark:text-text-light pt-[7rem] pb-[7rem] border-b border-light-border dark:border-ngo-dark-border relative overflow-hidden"
+        className="bg-light-surface dark:bg-deep-navy text-text-dark dark:text-text-light pt-[5rem] pb-[5rem] border-b border-light-border dark:border-ngo-dark-border relative overflow-hidden"
       >
         <div className="max-w-[1280px] mx-auto px-4 md:px-8 z-10 relative">
           
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-[7rem] gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-[2.5rem] pb-[2.5rem]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-10 gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-8 pb-8">
             <div className="max-w-3xl">
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-tight">
+              <h2 className="text-3xl md:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-relaxed">
                 {textDict.estimatorTitle}
               </h2>
             </div>
@@ -971,13 +932,13 @@ export default function HomeView({
       {/* SECTION 7: GET INVOLVED SECTION */}
       <section
         id="get-involved"
-        className="bg-light-bg dark:bg-ngo-dark-bg/20 pt-[7rem] pb-[7rem] border-b border-light-border dark:border-ngo-dark-border"
+        className="bg-light-bg dark:bg-ngo-dark-bg/20 pt-[5rem] pb-[5rem] border-b border-light-border dark:border-ngo-dark-border"
       >
         <div className="max-w-[1280px] mx-auto px-4 md:px-8">
           
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-[7rem] gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-[2.5rem] pb-[2.5rem]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-10 gap-6 text-left border-b border-light-border dark:border-ngo-dark-border/40 pt-8 pb-8">
             <div className="max-w-3xl">
-              <h2 className="text-3xl md:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-tight">
+              <h2 className="text-3xl md:text-5xl font-display font-bold text-deep-navy dark:text-text-light tracking-tight leading-relaxed">
                 {locale === 'en' ? 'Co-Build an Accessible Nepal Across Districts' : 'नेपालभर सर्वव्यापी पहुँच पुर्‍याउन सघाउनुहोस्'}
               </h2>
             </div>
